@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "API Load Test (100 Concurrent Users)",
+  "description": "Simulates 100 concurrent users placing pixels to test API performance, Redis consistency, and identify bottlenecks.",
+  "version": "1",
+  "when": {
+    "type": "manual"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Please execute a load test on the '/api/paint' endpoint as defined in the project plan.\n\n### Test Scenario: 100 User Paint Storm\n\n1.  **AGENT ACTION:** Concurrently (or as close to concurrently as possible) send 100 separate requests to the `/api/paint` endpoint. Each request should have a unique user context and a unique pixel coordinate.\n    * Example Request 1: User 'TestUser-1', Body `{ \"x\": 0, \"y\": 0, \"color\": \"#FF0000\" }`\n    * Example Request 2: User 'TestUser-2', Body `{ \"x\": 0, \"y\": 1, \"color\": \"#00FF00\" }`\n    * ...\n    * Example Request 100: User 'TestUser-100', Body `{ \"x\": 9, \"y\": 9, \"color\": \"#0000FF\" }`\n2.  **AGENT VERIFICATION (Performance):**\n    * Confirm that all 100 requests returned a successful `200 OK` status.\n    * Report on any requests that timed out or returned an error (e.g., 5xx).\n    * Report the average and 95th percentile (p95) response time for these requests to check for latency spikes.\n3.  **AGENT VERIFICATION (Consistency):**\n    * After the 100 requests are complete, make a single request to the `/api/init` endpoint.\n    * Check the `canvasState` in the response.\n    * Confirm that all 100 unique coordinates (e.g., `\"0:0\"`, `\"0:1\"`, ... `\"9:9\"`) exist in the `canvasState` and have the correct color and owner data."
+  }
+}

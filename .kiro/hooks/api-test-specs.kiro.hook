@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "API Endpoint Test Scenarios",
+  "description": "Defines test specifications for the core API endpoints (/api/init and /api/paint) as per the project plan.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "src/server/index.ts"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "The server endpoints file (src/server/index.ts) has been modified. Please review the following test specifications and confirm that the current implementation still passes these tests. If not, suggest a fix.\n\n### Test Scenario: Painting and Persisting a Pixel\n\n1.  **AGENT ACTION:** Simulate a call to the `/api/paint` endpoint with a valid `PaintRequest` body, for example:\n    `{ \"x\": 5, \"y\": 5, \"color\": \"#FF0000\" }`\n2.  **AGENT VERIFICATION:**\n    * The endpoint should respond with a `200 OK` status.\n    * The JSON response body should match the `PaintResponse` type and contain the correct saved data, including the username of the 'current user'.\n3.  **AGENT ACTION:** Immediately simulate a call to the `/api/init` endpoint.\n4.  **AGENT VERIFICATION:**\n    * The endpoint should respond with a `200 OK` status.\n    * The JSON response body should match the `InitResponse` type.\n    * The `canvasState` object in the response must now contain an entry for `\"5:5\"`.\n    * The value for `canvasState[\"5:5\"]` must match the data sent in step 1 (e.g., `{\"color\":\"#FF0000\", \"owner\":\"...\"}`)."
+  }
+}
