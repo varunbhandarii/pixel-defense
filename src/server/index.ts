@@ -520,8 +520,6 @@ router.post<{}, PaintResponse | { status: string; message: string }, PaintReques
         }
       }
 
-      await checkAndRunDecay();
-
       const pixelData = { color, owner: username };
       const coord = `${x}:${y}`;
       const newCooldownEndsAt =

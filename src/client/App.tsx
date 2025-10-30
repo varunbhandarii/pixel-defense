@@ -145,9 +145,7 @@ export const App = () => {
         setYourRank(data.yourRank ?? null);
         setYourPlaced(data.yourPlaced ?? null);
         
-        if (!(data as any).activeUsers) {
-           setActiveUsers((data as any).activeUsers ?? []);
-        }
+        setActiveUsers((data as any).activeUsers ?? []);
       } catch (err) {
         console.error('Failed to poll status', err);
       }
@@ -182,16 +180,10 @@ export const App = () => {
           }
           else if (data && data.type === 'paint') {
             const paintData = data as PaintUpdateMessage;
-            if (paintData.data.owner === username) {
-              return;
-            }
             setCanvasState((prev) => {
-              if (!prev) return null;
+              if (!prev) return prev;
               const coord = `${paintData.x}:${paintData.y}`;
-              return {
-                ...prev,
-                [coord]: paintData.data,
-              };
+              return { ...prev, [coord]: paintData.data };
             });
           }
           else if (data && data.type === 'decay') {
@@ -219,7 +211,7 @@ export const App = () => {
     return () => {
       void connection?.disconnect();
     };
-  }, [username, canvasState]);
+  }, [username]);
 
   useEffect(() => {
     if (isShaking) {
